@@ -1353,8 +1353,7 @@ function bindStatic() {
   });
 
   $$('[data-close]').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
-  // ダイアログの外側をクリックで閉じる
-  $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+  // ダイアログは外側をクリックしても閉じない（入力中のミス閉じを防ぐ。閉じるのはボタンか Esc）
 
   document.addEventListener('keydown', onKey);
 
