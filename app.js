@@ -73,6 +73,7 @@ async function init() {
     // URL に ?demo を付けると、本番の設定があっても端末内保存のデモモードで動く（動作確認用）
     const demo = new URLSearchParams(location.search).has('demo');
     store = await createStore(demo ? '' : SUPABASE_URL, SUPABASE_ANON_KEY);
+    if (demo) $('#tsumiage-link').href += '?demo'; // デモ同士で行き来する
   } catch (e) {
     document.body.textContent = '読み込みに失敗しました：' + e.message;
     return;
